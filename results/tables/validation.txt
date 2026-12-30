@@ -1,0 +1,10 @@
+PASS  1728 rows for 24 images, expected 1728, no duplicates
+PASS  no missing or infinite values
+PASS  bpp positive, psnr between 10 and 70 dB
+PASS  bpp, psnr and ms-ssim rise with the quality setting for every image and codec
+PASS  deblocked and blurred decoders have the same bitrate as plain mini-jpeg (same bitstream)
+PASS  mini-jpeg bitrate is 0.982 times the bitrate of Pillow JPEG at the same quality
+PASS  jpeg2000 real bitrate never above the target by more than 0.3 percent
+PASS  bmshj2018: mean psnr 27.6 to 40.6 dB over the quality range
+PASS  mbt2018: mean psnr 27.7 to 40.6 dB over the quality range
+PASS  cheng2020: mean psnr 28.6 to 36.7 dB over the quality range

@@ -1,0 +1,96 @@
+decision rules, fixed before looking at results
+H1  supported for a metric if the best learned codec beats the best classic codec on at least 75 percent of the
+    images at both 0.25 and 0.5 bpp. the crossover is the highest bitrate at which the mean curve of the best
+    learned codec is still above the mean curve of the best classic codec.
+H2  supported if the concordance of (psnr, lpips) on classic-learned pairs is lower than on classic-classic pairs
+    and the 95 percent bootstrap intervals do not overlap. unclear if only the point estimates differ.
+H3  supported if both hold: (a) at low bitrate (mini-jpeg quality 5 to 20) the deblocked decoder lowers the blocking
+    measure compared with plain mini-jpeg, with a 95 percent bootstrap interval over images that excludes zero;
+    (b) its bd-rate gain over plain mini-jpeg is larger (more negative) on both lpips and ms-ssim than on psnr,
+    with a 95 percent bootstrap interval of the difference that excludes zero.
+    the blocking measure is the mean luma step across 8x8 borders divided by the mean step elsewhere, minus the
+    same ratio of the original image (0 means no excess blocking).
+
+
+H1 verdict per metric: {"lpips": "supported", "msssim": "supported", "psnr": "supported", "ssim": "supported"}
+
+win rates of the best learned codec against the best classic codec
+metric  rate  images  learned wins
+  psnr  0.15      17          1.00
+  psnr  0.25      23          1.00
+  psnr  0.40      24          1.00
+  psnr  0.50      24          1.00
+  psnr  0.75      24          1.00
+  psnr  1.00      22          1.00
+  psnr  1.50      13          1.00
+  ssim  0.15      17          1.00
+  ssim  0.25      23          1.00
+  ssim  0.40      24          1.00
+  ssim  0.50      24          1.00
+  ssim  0.75      24          1.00
+  ssim  1.00      22          1.00
+  ssim  1.50      13          1.00
+msssim  0.15      17          1.00
+msssim  0.25      23          1.00
+msssim  0.40      24          1.00
+msssim  0.50      24          1.00
+msssim  0.75      24          1.00
+msssim  1.00      22          1.00
+msssim  1.50      13          1.00
+ lpips  0.15      17          1.00
+ lpips  0.25      23          0.96
+ lpips  0.40      24          1.00
+ lpips  0.50      24          0.92
+ lpips  0.75      24          0.83
+ lpips  1.00      22          0.73
+ lpips  1.50      13          0.69
+
+crossover, descriptive only (range = bitrates where at least half of the images have both curves)
+metric  range from bpp  range to bpp learned better over whole range  crossover bpp  ci low  ci high
+  psnr            0.11          1.59                             yes            NaN     NaN      NaN
+  ssim            0.11          1.59                             yes            NaN     NaN      NaN
+msssim            0.11          1.59                             yes            NaN     NaN      NaN
+ lpips            0.11          1.59                             yes            NaN     NaN      NaN
+
+H2 verdict: not supported
+
+exploratory, after the run: agreement without mini_jpeg (near copy of jpeg)
+      metrics             pair type  pairs  concordance
+psnr vs lpips       classic-classic     95        0.432
+psnr vs lpips       classic-learned    486        0.811
+psnr vs lpips       learned-learned    208        0.976
+ssim vs lpips       classic-classic     95        0.453
+ssim vs lpips       classic-learned    486        0.811
+ssim vs lpips       learned-learned    208        0.981
+psnr vs lpips jpeg vs jpeg2000 only     96        0.427
+
+change of the deblocked and blurred decoders per quality level (variant minus plain mini-jpeg)
+          variant  point    psnr   ssim  msssim  lpips  blocking
+mini_jpeg_deblock    5.0  0.4298 0.0244  0.0177 0.0481   -2.1195
+mini_jpeg_deblock   10.0  0.4096 0.0188  0.0104 0.0513   -1.2512
+mini_jpeg_deblock   15.0  0.3665 0.0142  0.0068 0.0476   -0.9236
+mini_jpeg_deblock   20.0  0.3241 0.0111  0.0045 0.0421   -0.7262
+mini_jpeg_deblock   30.0  0.2544 0.0077  0.0026 0.0335   -0.5002
+mini_jpeg_deblock   40.0  0.2066 0.0059  0.0017 0.0258   -0.3713
+mini_jpeg_deblock   50.0  0.1679 0.0047  0.0013 0.0204   -0.2863
+mini_jpeg_deblock   60.0  0.1369 0.0038  0.0009 0.0160   -0.2247
+mini_jpeg_deblock   75.0  0.0783 0.0021  0.0004 0.0104   -0.1258
+mini_jpeg_deblock   90.0  0.0145 0.0004  0.0000 0.0039   -0.0319
+   mini_jpeg_blur    5.0  0.1347 0.0058  0.0032 0.0035   -0.2890
+   mini_jpeg_blur   10.0  0.1674 0.0055  0.0022 0.0071   -0.1575
+   mini_jpeg_blur   15.0  0.1905 0.0050  0.0016 0.0081   -0.1190
+   mini_jpeg_blur   20.0  0.2008 0.0046  0.0012 0.0083   -0.0993
+   mini_jpeg_blur   30.0  0.2149 0.0040  0.0008 0.0087   -0.0787
+   mini_jpeg_blur   40.0  0.2239 0.0036  0.0006 0.0084   -0.0667
+   mini_jpeg_blur   50.0  0.2208 0.0033  0.0005 0.0079   -0.0583
+   mini_jpeg_blur   60.0  0.2143 0.0031  0.0004 0.0072   -0.0510
+   mini_jpeg_blur   75.0  0.1684 0.0025  0.0002 0.0059   -0.0373
+   mini_jpeg_blur   90.0 -0.2238 0.0010  0.0000 0.0053   -0.0169
+
+H3 verdict: not supported  (a) blocking reduced at low rate: True, (b) larger gain on lpips and ms-ssim than on psnr: False
+
+                                        metric  bd gain  psnr bd gain  difference to psnr  ci low  ci high
+                                          ssim   -9.259        -4.773              -4.486  -5.746   -3.359
+                                        msssim   -7.322        -4.773              -2.549  -2.863   -2.224
+                                         lpips   19.719        -4.773              24.491  21.608   27.367
+blocking at q<=20 (plain mini-jpeg mean 1.526)   -1.255           NaN                 NaN  -1.373   -1.137

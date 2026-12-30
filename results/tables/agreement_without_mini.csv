@@ -1,0 +1,8 @@
+metrics,pair type,pairs,concordance
+psnr vs lpips,classic-classic,95,0.43157894736842106
+psnr vs lpips,classic-learned,486,0.8106995884773662
+psnr vs lpips,learned-learned,208,0.9759615384615384
+ssim vs lpips,classic-classic,95,0.45263157894736844
+ssim vs lpips,classic-learned,486,0.8106995884773662
+ssim vs lpips,learned-learned,208,0.9807692307692307
+psnr vs lpips,jpeg vs jpeg2000 only,96,0.4270833333333333

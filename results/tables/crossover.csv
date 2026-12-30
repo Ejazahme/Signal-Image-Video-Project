@@ -1,0 +1,5 @@
+metric,range from bpp,range to bpp,learned better over whole range,crossover bpp,ci low,ci high
+psnr,0.108,1.5884,yes,,,
+ssim,0.108,1.5884,yes,,,
+msssim,0.108,1.5884,yes,,,
+lpips,0.108,1.5884,yes,,,

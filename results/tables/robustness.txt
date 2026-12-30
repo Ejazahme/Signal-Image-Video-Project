@@ -1,0 +1,32 @@
+robustness check: lpips with vgg backbone (rows matched: 1488)
+
+largest bitrate difference between the two runs: 0.00e+00 bpp
+
+rank correlation of lpips-alex and lpips-vgg over all rows (spearman): 0.970
+
+bd-rate vs jpeg (%), psnr / lpips-alex / lpips-vgg
+           psnr  lpips  lpips_vgg
+codec                            
+cheng2020 -64.9  -40.2      -49.5
+mbt2018   -57.6  -22.5      -39.2
+bmshj2018 -53.8  -16.2      -35.7
+jpeg2000  -42.2   -5.8      -20.7
+mini_jpeg  -2.6   -1.8       -1.2
+
+agreement psnr vs lpips-vgg by pair type: classic-classic 0.765 (285 pairs), classic-learned 0.985 (729 pairs), learned-learned 0.841 (208 pairs)
+
+deblocked minus plain mini-jpeg, by quality (positive = worse)
+        lpips  lpips_vgg
+point                   
+5.0    0.0481    -0.0385
+10.0   0.0513    -0.0463
+15.0   0.0476    -0.0428
+20.0   0.0421    -0.0334
+30.0   0.0335    -0.0170
+40.0   0.0258    -0.0058
+50.0   0.0204     0.0005
+60.0   0.0160     0.0043
+75.0   0.0104     0.0080
+90.0   0.0039     0.0074
+
+bd-rate of the deblocked decoder vs plain mini-jpeg (%): lpips-alex 19.7, lpips-vgg -9.8

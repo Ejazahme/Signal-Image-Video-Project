@@ -1,0 +1,5 @@
+metrics,mean tau,conditions
+psnr vs lpips,0.48888888888888893,93
+ssim vs lpips,0.49605734767025095,93
+psnr vs msssim,0.9627240143369176,93
+ssim vs msssim,0.9698924731182794,93

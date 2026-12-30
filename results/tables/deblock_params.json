@@ -1,0 +1,13 @@
+{
+  "c_alpha": 2.0,
+  "c_beta": 1.0,
+  "blur_sigma": 0.4,
+  "tuned_on": [
+    "astronaut",
+    "chelsea",
+    "coffee",
+    "rocket"
+  ],
+  "psnr_gain_db": 0.28341345431684317,
+  "note": "tuned on psnr with images that are not in the test set"
+}

@@ -1,0 +1,14 @@
+# lower bounds only; the exact versions of the final run are saved in results/environment.txt
+numpy>=1.24
+scipy>=1.10
+pillow>=10.0
+opencv-python-headless>=4.8
+pandas>=2.0
+matplotlib>=3.7
+scikit-image>=0.21
+torch>=2.1
+torchvision>=0.16
+compressai>=1.2.6
+torch-geometric
+lpips>=0.1.4
+pytorch-msssim>=1.0
